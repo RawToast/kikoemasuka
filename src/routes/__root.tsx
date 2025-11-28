@@ -36,7 +36,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="bg-linear-to-b from-slate-900 via-slate-800 to-slate-900 min-h-screen">
-        <div className="flex flex-1 h-12 text-white text-2xl text-center items-center justify-center m-8">聞こえますか？</div>
+        <div className="flex flex-1 h-12 text-white text-2xl text-center items-center justify-center m-8">
+          聞こえますか？
+        </div>
         {children}
         <TanStackDevtools
           config={{
