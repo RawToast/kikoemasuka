@@ -1,35 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 
 export const Route = createFileRoute("/")({ component: App })
 
 function App() {
-  const [webhook, setWebhook] = useState<{ timestamp: string; body: unknown }>({
-    timestamp: "no webhooks received yet",
-    body: "no webhooks received yet",
+  const { data: webhook } = useQuery({
+    queryKey: ["lastWebhook"],
+    queryFn: async () => {
+      console.log("Fetching last webhook...")
+      const response = await fetch("/webhooks")
+      const data = await response.json()
+      console.log("Received data:", data)
+      return data
+    },
+    initialData: {
+      timestamp: "no webhooks received yet",
+      body: "no webhooks received yet",
+    },
+    refetchInterval: 2000, // Refetch every 2 seconds
+    staleTime: 0, // Data is immediately stale, so it will refetch on every interval
   })
-
-  useEffect(() => {
-    // Fetch the last webhook on mount
-    const fetchLastWebhook = async () => {
-      try {
-        console.log("Fetching last webhook...")
-        const response = await fetch("/webhooks")
-        const data = await response.json()
-        console.log("Received data:", data)
-        setWebhook(data)
-      } catch (error) {
-        console.error("Error fetching webhook:", error)
-      }
-    }
-
-    // Poll for updates every 2 seconds
-    const interval = setInterval(async () => {
-      await fetchLastWebhook()
-    }, 2000)
-
-    return () => clearInterval(interval)
-  }, [])
 
   return (
     <div className="flex">
