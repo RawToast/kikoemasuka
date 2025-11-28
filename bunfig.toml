@@ -1,0 +1,6 @@
+[install]
+exact = true
+minimumReleaseAge = 259200 # 3 days
+
+[install.security]
+scanner = "@bun-security-scanner/osv"

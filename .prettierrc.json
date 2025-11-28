@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json.schemastore.org/prettierrc.json",
+  "plugins": [
+    "@ianvs/prettier-plugin-sort-imports",
+    "prettier-plugin-tailwindcss",
+    "@prettier/plugin-oxc"
+  ],
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "importOrder": [
+    "",
+    "^@dashboard/",
+    "",
+    "<BUILT_IN_MODULES>",
+    "^(react/(.*)$)|^(react$)",
+    "<THIRD_PARTY_MODULES>",
+    "^@/",
+    "",
+    "^~/",
+    "",
+    "^[.]"
+  ],
+  "printWidth": 80,
+  "semi": false,
+  "singleQuote": false,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "tailwindAttributes": ["className", "innerClassName"],
+  "tailwindFunctions": ["cn"]
+}

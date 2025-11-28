@@ -1,0 +1,5 @@
+routeTree.gen.ts
+payments-cache.json
+reports-cache.json
+playwright-report
+**/paraglide/messages/*.js
