@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WebhooksRouteImport } from './routes/webhooks'
+import { Route as RejectRouteImport } from './routes/reject'
 import { Route as IndexRouteImport } from './routes/index'
 
 const WebhooksRoute = WebhooksRouteImport.update({
   id: '/webhooks',
   path: '/webhooks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RejectRoute = RejectRouteImport.update({
+  id: '/reject',
+  path: '/reject',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,27 +31,31 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/reject': typeof RejectRoute
   '/webhooks': typeof WebhooksRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/reject': typeof RejectRoute
   '/webhooks': typeof WebhooksRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/reject': typeof RejectRoute
   '/webhooks': typeof WebhooksRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/webhooks'
+  fullPaths: '/' | '/reject' | '/webhooks'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/webhooks'
-  id: '__root__' | '/' | '/webhooks'
+  to: '/' | '/reject' | '/webhooks'
+  id: '__root__' | '/' | '/reject' | '/webhooks'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  RejectRoute: typeof RejectRoute
   WebhooksRoute: typeof WebhooksRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/webhooks'
       fullPath: '/webhooks'
       preLoaderRoute: typeof WebhooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reject': {
+      id: '/reject'
+      path: '/reject'
+      fullPath: '/reject'
+      preLoaderRoute: typeof RejectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  RejectRoute: RejectRoute,
   WebhooksRoute: WebhooksRoute,
 }
 export const routeTree = rootRouteImport
